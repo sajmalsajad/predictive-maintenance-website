@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+.env.*
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Generated data and local files
+data/processed/
+instance/
+*.log
+.DS_Store
+
+# Downloaded archive; retain the extracted CSV
+data/raw/*.zip
+
+# Test cache
+.pytest_cache/

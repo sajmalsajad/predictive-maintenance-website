@@ -1,0 +1,81 @@
+{
+  "dataset": "AI4I 2020 Predictive Maintenance Dataset",
+  "total_records": 10000,
+  "training_records": 8000,
+  "testing_records": 2000,
+  "training_failure_records": 271,
+  "testing_failure_records": 68,
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "excluded_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "positive_class": "Machine failure",
+  "random_state": 42,
+  "test_size": 0.2,
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.8245,
+      "failure_precision": 0.14177215189873418,
+      "failure_recall": 0.8235294117647058,
+      "failure_f1": 0.24190064794816415,
+      "average_precision": 0.38176196610560775,
+      "confusion_matrix": [
+        [
+          1593,
+          339
+        ],
+        [
+          12,
+          56
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "accuracy": 0.979,
+      "failure_precision": 0.7321428571428571,
+      "failure_recall": 0.6029411764705882,
+      "failure_f1": 0.6612903225806451,
+      "average_precision": 0.45493907563025204,
+      "confusion_matrix": [
+        [
+          1917,
+          15
+        ],
+        [
+          27,
+          41
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.9785,
+      "failure_precision": 0.9310344827586207,
+      "failure_recall": 0.39705882352941174,
+      "failure_f1": 0.5567010309278351,
+      "average_precision": 0.7698429429272703,
+      "confusion_matrix": [
+        [
+          1930,
+          2
+        ],
+        [
+          41,
+          27
+        ]
+      ]
+    }
+  }
+}
