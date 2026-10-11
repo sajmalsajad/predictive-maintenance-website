@@ -35,6 +35,30 @@ counts = df["Machine failure"].value_counts().reindex(
     [0, 1], fill_value=0
 )
 
+
+# NEXUS dark chart theme v1
+sns.set_theme(style="darkgrid", context="notebook")
+sns.set_palette([
+    "#22d3e6", "#8b7cff", "#ff914d",
+    "#47ddb0", "#f05cac"
+])
+plt.rcParams.update({
+    "figure.facecolor": "#080e1b",
+    "figure.edgecolor": "#080e1b",
+    "axes.facecolor": "#101c2e",
+    "axes.edgecolor": "#344761",
+    "axes.labelcolor": "#d9e6f7",
+    "axes.titlecolor": "#eff6ff",
+    "text.color": "#eaf2ff",
+    "xtick.color": "#a6bad4",
+    "ytick.color": "#a6bad4",
+    "grid.color": "#2a3e57",
+    "grid.alpha": 0.55,
+    "axes.axisbelow": True,
+    "savefig.facecolor": "#080e1b",
+    "savefig.edgecolor": "#080e1b",
+})
+
 fig, ax = plt.subplots(figsize=(7, 5))
 bars = ax.bar(
     ["Normal Operation", "Failure"],
