@@ -1,3 +1,4 @@
+import pytest
 from app import create_app
 
 
@@ -119,3 +120,24 @@ def test_homepage_loads():
     assert response.status_code == 200
     assert b"Machine condition analysis" in response.data
     assert b"model-metrics-body" in response.data
+
+
+@pytest.mark.parametrize(
+    "feature,value",
+    [
+        ("Air temperature [K]", 305.0),
+        ("Process temperature [K]", 314.0),
+        ("Rotational speed [rpm]", 3000),
+        ("Torque [Nm]", 80.0),
+        ("Tool wear [min]", 254),
+    ],
+)
+def test_out_of_range_input_is_rejected(feature, value):
+    client = setup_client()
+    data = valid_input()
+    data[feature] = value
+
+    response = client.post("/api/predict", json=data)
+
+    assert response.status_code == 400
+    assert "must be between" in response.get_json()["error"]
