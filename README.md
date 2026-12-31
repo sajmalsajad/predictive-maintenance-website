@@ -2,6 +2,10 @@
 
 An academic web application demonstrating how machine learning can help identify potential failures in industrial machines.
 
+## Live Demo
+
+**Hosted application:** https://predictive-maintenance-website.onrender.com/
+
 ## 1. Project Objectives
 
 - Analyse industrial machine operating data.
@@ -155,4 +159,8 @@ Run the tests again after changing the application or dependencies.
 
 The application has been tested locally, and its API endpoints and model-loading functionality have been verified.
 
-Public cloud deployment and live URL verification are still pending.
+The application is hosted on Render:
+
+https://predictive-maintenance-website.onrender.com/
+
+The hosted demo is provided for demonstration. The application has also been tested locally, and its API endpoints and model-loading functionality have been verified.
