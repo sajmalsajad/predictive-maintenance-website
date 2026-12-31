@@ -17,7 +17,7 @@ narwhals==2.27.1
 numpy==2.5.4
 packaging==26.3
 pandas==3.0.6
-pillow==12.3.0
+pillow==13.0.0
 pluggy==1.6.0
 Pygments==2.21.0
 pyparsing==3.3.3
