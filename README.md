@@ -138,7 +138,7 @@ Run the test suite:
 python -m pytest -v
 ```
 
-The latest verified run passed all nine tests, covering API endpoints, predictions, input validation, model selection and homepage loading.
+The latest verified run passed all 14 tests, covering API endpoints, predictions, input validation, model selection, out-of-range values and homepage loading.
 
 Run the tests again after changing the application or dependencies.
 
@@ -153,6 +153,6 @@ Run the tests again after changing the application or dependencies.
 
 ## 12. Deployment Status
 
-The website has been run locally, the API endpoints have been verified, and all nine automated tests have passed.
+The application has been tested locally, and its API endpoints and model-loading functionality have been verified.
 
 Public cloud deployment and live URL verification are still pending.
