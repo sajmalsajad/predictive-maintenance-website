@@ -113,6 +113,13 @@ The test set contains 2,000 records, including 68 actual failure records.
 
 Decision Tree is the provisional default because it achieved the highest failure-class F1-score in this experiment. However, it missed 27 of the 68 actual failures in the test set.
 
+The models demonstrate different trade-offs between detecting failures and
+generating false alarms. Logistic Regression detected 56 of 68 actual failures
+but generated 339 false positives. Decision Tree detected 41 failures with
+15 false positives, while Random Forest detected 27 failures with only 2
+false positives. Therefore, model selection depends on the balance between
+missed failures and false alarms.
+
 These results come from a synthetic benchmark dataset and do not establish reliability on real industrial machines.
 
 ## 9. API Endpoints

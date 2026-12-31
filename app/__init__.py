@@ -24,7 +24,13 @@ FEATURES = [
 
 NUMERIC_FEATURES = FEATURES[1:]
 VALID_MACHINE_TYPES = {"L", "M", "H"}
-
+FEATURE_RANGES = {
+    "Air temperature [K]": (295.3, 304.5),
+    "Process temperature [K]": (305.7, 313.8),
+    "Rotational speed [rpm]": (1168, 2886),
+    "Torque [Nm]": (3.8, 76.6),
+    "Tool wear [min]": (0, 253),
+}
 FAILURE_WARNING = (
     "Potential Machine Failure Detected — "
     "Maintenance Inspection Required."
@@ -131,6 +137,16 @@ def create_app(testing=False):
             if not math.isfinite(value):
                 return jsonify({
                     "error": f"{feature} must be finite."
+                }), 400
+
+            minimum, maximum = FEATURE_RANGES[feature]
+
+            if not minimum <= value <= maximum:
+                return jsonify({
+                    "error": (
+                        f"{feature} must be between "
+                        f"{minimum} and {maximum}."
+                    )
                 }), 400
 
             values[feature] = value
